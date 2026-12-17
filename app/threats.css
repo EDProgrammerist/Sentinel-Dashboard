@@ -1,0 +1,444 @@
+﻿.threats .topology {
+  height: 31.375rem;
+  background:
+    radial-gradient(ellipse at 45% 75%, #03252599, transparent 70%),
+    linear-gradient(165deg, #0e191f, #080f16);
+}
+.topology canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.topCopy,
+.radarKey,
+.zoneKeys,
+.rotate,
+.hub {
+  position: absolute;
+}
+.topCopy {
+  top: 1.25rem;
+  left: 1.375rem;
+  pointer-events: none;
+}
+.radarKey {
+  top: 1.1875rem;
+  right: 1.25rem;
+  text-align: right;
+  font-size: 0.75rem;
+  line-height: 1.5625rem;
+  pointer-events: none;
+}
+.radarKey b {
+  display: inline-block;
+  width: 1.375rem;
+  margin-left: 0.375rem;
+  vertical-align: middle;
+  height: 2px;
+  background: var(--red);
+  box-shadow: 0 0 0.625rem red;
+}
+.radarKey b:nth-of-type(2) {
+  height: 0.75rem;
+  border-radius: 1.25rem 1.25rem 0 0;
+  border: 2px solid var(--teal);
+  border-bottom: 0;
+  background: none;
+  box-shadow: none;
+}
+.radarKey b:last-child {
+  border-top: 1px dashed #aaa;
+  background: none;
+  box-shadow: none;
+}
+.hub {
+  transform: translate(-50%, -50%);
+  border-radius: 100%;
+  width: 1.875rem;
+  height: 1.875rem;
+}
+.hub span,
+.hub em {
+  position: absolute;
+  bottom: 135%;
+  left: 100%;
+  white-space: nowrap;
+  padding: 3px 0.375rem;
+  background: #030a10f5;
+  font: 0.625rem var(--mono);
+  text-align: left;
+  border-radius: 4px;
+  border-left: 2px solid var(--teal);
+}
+.hub b {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font: 500 0.75rem var(--display);
+  color: white;
+}
+.hub:nth-of-type(-n + 3) span {
+  border-color: var(--red);
+  color: #ffb9c9;
+}
+.hub:nth-of-type(1) span,
+.hub:nth-of-type(4) span {
+  left: auto;
+  right: 100%;
+  border-left: 0;
+  border-right: 2px solid var(--teal);
+}
+.hub:nth-of-type(1) span {
+  border-color: var(--red);
+}
+.hub:nth-of-type(5) span {
+  display: none;
+}
+.hub em {
+  display: none;
+  top: 120%;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+}
+.hub:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  outline: 1px solid white;
+  z-index: 2;
+}
+.hub:is(:hover, :focus-visible, [aria-pressed="true"]) em {
+  display: block;
+}
+.zoneKeys {
+  bottom: 1.0625rem;
+  left: 1.0625rem;
+  display: flex;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+.zoneKeys button {
+  background: #050e14;
+  border: 1px solid #263945;
+  border-radius: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.75rem;
+}
+.zoneKeys small {
+  margin-left: 4px;
+}
+.zoneKeys button[aria-pressed="true"] {
+  border-color: var(--teal);
+}
+.rotate {
+  right: 1.125rem;
+  bottom: 1.1875rem;
+}
+.rotate:disabled {
+  cursor: grab;
+}
+.riskStack {
+  grid-template-rows: 17.1875rem 13.1875rem;
+}
+.threats .risk {
+  background:
+    radial-gradient(ellipse at 73% -12%, #97600888, transparent 57%),
+    radial-gradient(ellipse at 12% 110%, #59182066, transparent 45%),
+    linear-gradient(160deg, #271d0c, #0b0a07);
+  border-color: #a86b0b;
+  box-shadow: 0 0 2.125rem #f59e0b0c;
+}
+.gauge {
+  align-items: center;
+  height: calc(100% - 2.625rem);
+}
+.gauge svg {
+  width: 106%;
+  height: auto;
+  background: radial-gradient(
+    ellipse at center bottom,
+    #f59e0b44,
+    transparent 58%
+  );
+}
+.drivers {
+  font-size: 0.75rem;
+  padding-left: 0.5rem;
+}
+.drivers strong {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  color: #ffac30;
+}
+.drivers > div {
+  margin-top: 0.625rem;
+}
+.drivers .track {
+  background: #ffffff17;
+  margin-top: 4px;
+  height: 0.3125rem;
+}
+.drivers .track i,
+.targets .track i {
+  background: linear-gradient(90deg, #8e2749, #ff3e6a);
+}
+.drivers > div:nth-of-type(2) i {
+  background: #ff833c;
+}
+.drivers > div:last-child i {
+  background: #ffd024;
+}
+.mini {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+}
+.mini.blocked,
+.compliance .audit {
+  border-color: #00c7ab;
+  background:
+    radial-gradient(ellipse at 85% 0, #006e5a99, transparent 56%),
+    linear-gradient(135deg, #062822, #081417 80%);
+}
+.mini .display {
+  font-size: 2.25rem;
+  letter-spacing: -0.04em;
+  margin: 3px 0;
+}
+.mini.flagged .display {
+  color: #ff87ab;
+}
+.mini small {
+  margin-top: auto;
+  align-self: end;
+  font-size: 0.75rem;
+}
+.mini .label {
+  gap: 0.3125rem;
+}
+.mini svg {
+  width: 0.8125rem;
+}
+.blocked svg {
+  color: var(--teal);
+}
+.flagged svg {
+  color: var(--red);
+}
+.bars {
+  height: 2.8125rem;
+  display: flex;
+  gap: 2px;
+  align-items: end;
+  position: relative;
+  cursor: crosshair;
+  color: var(--teal);
+  margin-top: 0.375rem;
+}
+.flagged .bars {
+  color: var(--red);
+}
+.bars i {
+  flex: 1;
+  background: linear-gradient(currentColor, transparent 185%);
+  animation: rise 0.5s both;
+  transform-origin: bottom;
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+.bars output {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 110%;
+  background: #080c12;
+  padding: 4px 0.375rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 0.625rem var(--mono);
+  white-space: nowrap;
+}
+.bars:is(:hover, :focus) output {
+  display: block;
+}
+.bars:is(:hover, :focus) .current {
+  background: white;
+}
+.threats > .span5,
+.feed {
+  height: 17.25rem;
+}
+.events {
+  height: 12.125rem;
+  scrollbar-width: none;
+}
+table {
+  width: 100%;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 0.8125rem;
+}
+th,
+td {
+  padding: 0 0.5rem;
+  border-bottom: 1px solid #22303a;
+  height: 2rem;
+}
+th {
+  font: 0.6875rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #d7e0ec;
+  position: sticky;
+  top: 0;
+  background: #101921;
+  z-index: 1;
+}
+td:nth-child(-n + 2) {
+  font: 0.75rem var(--mono);
+}
+th:last-child,
+td:last-child {
+  text-align: right;
+}
+.events td .tag {
+  font: 500 0.625rem var(--mono);
+  text-transform: uppercase;
+}
+.events td svg {
+  width: 0.6875rem;
+}
+.events tbody tr:first-child {
+  background: linear-gradient(90deg, #ff295021, #ff294c11, #ff29502a);
+}
+.events tbody tr {
+  animation: arrive 0.55s ease-out;
+}
+@keyframes arrive {
+  from {
+    background: #2dd4bf33;
+  }
+}
+.targets button {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 3.625rem 2.8125rem;
+  gap: 0.875rem;
+  align-items: center;
+  height: 2rem;
+  width: 100%;
+  text-align: right;
+  font: 600 0.8125rem var(--mono);
+  border-bottom: 1px solid #243039;
+}
+.targets span {
+  text-align: left;
+  font:
+    500 0.8125rem "Inter Variable",
+    sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.targets small {
+  font: 0.6875rem var(--mono);
+  color: var(--muted);
+}
+.targets .track {
+  height: 0.5rem;
+  background: none;
+}
+@media (max-width: 61.25rem) {
+  .stack.riskStack {
+    grid-template-rows: auto;
+    grid-template-columns: 1fr 1fr;
+  }
+  .riskStack > .pair {
+    gap: 0.5rem;
+  }
+  .riskStack .mini {
+    padding: 0.625rem;
+  }
+  .bars {
+    height: 2.3125rem;
+  }
+  .threats .topology {
+    height: 26.25rem;
+  }
+  .hub:nth-of-type(1) span {
+    bottom: 90%;
+  }
+  .topCopy {
+    top: 0.7rem;
+  }
+  .threats .risk {
+    padding: 0.75rem;
+    height: 18rem;
+  }
+  .targets button {
+    grid-template-columns: 1fr 1fr 2.1875rem 2.375rem;
+  }
+  .feed {
+    height: auto;
+  }
+}
+@media (max-width: 47.5rem) {
+  .stack.riskStack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mini {
+    height: 12.5rem;
+  }
+  .radarKey,
+  .rotate:disabled {
+    display: none;
+  }
+  .hub span {
+    font-size: 0.5625rem;
+    padding: 2px 3px;
+    bottom: 95%;
+    left: 50%;
+  }
+  .hub:nth-of-type(1) span,
+  .hub:nth-of-type(4) span {
+    right: 40%;
+  }
+  .hub:nth-of-type(6) span {
+    left: 0;
+  }
+  .hub em {
+    white-space: normal;
+    width: 6.875rem;
+  }
+  .zoneKeys {
+    left: 0.5rem;
+    bottom: 0.5625rem;
+  }
+  .zoneKeys button {
+    padding: 0.3125rem;
+  }
+  .rotate {
+    bottom: 3.25rem;
+  }
+  .topCopy {
+    left: 0.75rem;
+    top: 0.5rem;
+  }
+  .targets small {
+    display: none;
+  }
+  .targets button {
+    gap: 0.3125rem;
+  }
+  .gauge {
+    height: auto;
+  }
+  .threats .risk {
+    height: auto;
+  }
+  .drivers {
+    padding-left: 0;
+  }
+}

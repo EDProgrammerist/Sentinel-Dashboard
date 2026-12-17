@@ -1,0 +1,12 @@
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+*.log
+*.zip
+.qa/
+/references/
+*.mov
+*.mp4
+*.webm

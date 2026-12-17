@@ -1,0 +1,294 @@
+﻿.staff {
+  display: flex;
+  margin-left: 0.4375rem;
+}
+.staff svg {
+  margin-left: -0.375rem;
+}
+.counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 0.8125rem 0;
+}
+.counts button {
+  padding: 3px 0.5625rem;
+  border-top-width: 3px;
+  font-size: 0.75rem;
+  text-align: left;
+}
+.counts button[aria-pressed="true"] {
+  background: #ffffff12;
+}
+.counts strong {
+  display: block;
+  font-size: 1.3125rem;
+}
+.queue {
+  height: 39.0625rem;
+  scrollbar-width: none;
+}
+.queue button {
+  min-height: 6rem;
+  width: 100%;
+  border-left-width: 0.3125rem;
+  padding: 0.625rem 0.8125rem;
+  display: grid;
+  gap: 0.375rem;
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+.queue button[aria-pressed="true"] {
+  background: linear-gradient(120deg, #1b303b, #181d28);
+  box-shadow: inset 0.9375rem 0 1.375rem -1.3125rem var(--red);
+}
+.queue .avatar,
+.tasks .avatar {
+  margin-left: auto;
+}
+.queue .track {
+  width: 2.875rem;
+  height: 4px;
+  margin-left: auto;
+}
+.detail {
+  grid-template-rows: 7.4375rem 22rem 18rem;
+}
+.incidents .banner {
+  background:
+    radial-gradient(ellipse at 88% -20%, #832039aa, transparent 63%),
+    linear-gradient(125deg, #3c101daa, #140b0f);
+  border-color: #af2544;
+  padding: 1.25rem 1.375rem;
+}
+.banner h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0.375rem 0;
+}
+.banner p {
+  font-size: 0.8125rem;
+}
+.deadline {
+  margin-left: auto;
+  text-align: right;
+}
+.deadline .display {
+  color: #ff7492;
+  font-size: 1.9375rem;
+  line-height: 1.1;
+}
+.owner {
+  border-left: 1px solid #ffffff22;
+  padding-left: 1.125rem;
+  margin-left: 0.5rem;
+}
+.owner svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.owner button {
+  border: 1px solid #ffffff33;
+  border-radius: 4px;
+  padding: 2px 0.3125rem;
+  font-size: 0.6875rem;
+}
+.phases {
+  display: grid;
+  grid-template-columns: 28% 27% 23% 19%;
+  gap: 1%;
+  margin-top: 1.0625rem;
+}
+.phases span {
+  border-bottom: 2px solid;
+  padding: 0 0.4375rem 3px;
+}
+.phases span:last-child {
+  border-bottom-style: dashed;
+}
+.rail {
+  position: relative;
+  height: 1px;
+  margin: 5rem 0 5.875rem;
+  background: #42535e;
+}
+.rail > div:first-child {
+  height: 2px;
+  background: linear-gradient(90deg, var(--red), var(--amber), var(--teal));
+  position: relative;
+}
+.rail > div:first-child b {
+  position: absolute;
+  right: -0.55rem;
+  top: 3.4375rem;
+  font: 600 0.625rem var(--mono);
+  background: #ccffff;
+  color: #092327;
+  border-radius: 3px;
+  padding: 2px;
+}
+.rail > div:first-child:after,
+.step i {
+  content: "";
+  width: 0.875rem;
+  height: 0.875rem;
+  position: absolute;
+  right: 0;
+  top: -0.375rem;
+  border-radius: 50%;
+  background: #cefffd;
+  box-shadow: 0 0 0.8125rem;
+}
+.rail > div:first-child:before {
+  content: "";
+  position: absolute;
+  right: 6px;
+  height: 9rem;
+  bottom: -4rem;
+  width: 2px;
+  background: linear-gradient(transparent, #aef7f888, transparent);
+  box-shadow: 0 0 10px #3bffdc44;
+}
+.step {
+  position: absolute;
+  top: 0;
+}
+.step i {
+  background: #081116;
+  border: 2px solid;
+  right: -0.4375rem;
+}
+.step > div {
+  position: absolute;
+  bottom: 1.3125rem;
+  text-align: center;
+  transform: translateX(-50%);
+  color: white;
+  width: 10.625rem;
+}
+.step:nth-child(odd) > div {
+  bottom: auto;
+  top: 1.6875rem;
+}
+.step:nth-child(2) > div {
+  transform: translateX(-5%);
+  text-align: left;
+}
+.step strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.log {
+  padding: 0.4375rem 0.75rem;
+  background: #070f16;
+  border: 1px solid #1c2b36;
+  border-radius: 0.4375rem;
+  line-height: 1.25rem;
+}
+.hosts,
+.tasks {
+  margin-top: 0.75rem;
+  height: 12.1875rem;
+  scrollbar-width: none;
+}
+.hosts .tile {
+  padding: 0.625rem 0.8125rem;
+  margin-bottom: 0.375rem;
+  height: 3.6875rem;
+}
+.tasks {
+  height: 9.0625rem;
+}
+.tasks > div {
+  height: 1.8125rem;
+  border-top: 1px solid #26323b;
+  padding: 0 0.5rem;
+  font-size: 0.8125rem;
+}
+.tasks .tools span {
+  border: 1px solid;
+  border-radius: 4px;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.nextTask {
+  background: #00dbb80a;
+  border: 1px solid #19776f;
+  padding: 0.5625rem;
+  border-radius: 0.375rem;
+  margin-top: 0.625rem;
+  color: var(--teal);
+  font-size: 0.8125rem;
+}
+@media (max-width: 1200px) {
+  .owner svg {
+    display: none;
+  }
+  .banner h3 {
+    font-size: 1.0625rem;
+  }
+  .queue button {
+    padding: 0.5625rem;
+  }
+  .queue .track {
+    display: none;
+  }
+  .detail {
+    grid-template-rows: auto 22rem 18rem;
+  }
+  .banner {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 61.25rem) {
+  .queue {
+    height: 13.125rem;
+  }
+}
+@media (max-width: 42.5rem) {
+  .detail {
+    grid-template-rows: auto;
+  }
+  .owner {
+    padding: 0;
+    border: 0;
+    margin: 0;
+  }
+  .deadline {
+    margin: 0;
+  }
+  .phases,
+  .rail > div:first-child {
+    display: none;
+  }
+  .rail {
+    height: auto;
+    margin: 0.75rem 0;
+    background: none;
+  }
+  .step {
+    position: relative;
+    left: 0 !important;
+  }
+  .step > div,
+  .step:nth-child(2) > div,
+  .step:nth-child(odd) > div {
+    position: static;
+    transform: none;
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 1.25rem;
+    padding: 0.375rem 0;
+    text-align: left;
+  }
+  .step i {
+    left: 0;
+    top: 0.625rem;
+  }
+  .step span:last-child {
+    display: none;
+  }
+}
