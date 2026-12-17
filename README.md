@@ -1,6 +1,6 @@
 # Sentinel
 
-![Sentinel cover illustration showing a teal radar and isometric servers](docs/sentinel-thumbnail.png)
+![Sentinel cover illustration showing a teal radar and isometric servers]([docs/sentinel-thumbnail.png](https://github.com/EDProgrammerist/Sentinel-Dashboard/blob/main/docs/Sentinel's%20teal%20digital%20defense.png?raw=true))
 
 ![Personal project](https://img.shields.io/badge/Personal_project-Not_for_sale-0F766E?style=for-the-badge)
 ![Next.js 16](https://img.shields.io/badge/Next.js%2016-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
