@@ -20,6 +20,21 @@ const districts = [
   { x: 221, y: 424, w: 145, d: 128, zone: 4 },
   { x: 545, y: 432, w: 193, d: 129, zone: 5 },
 ];
+const scanDuration = 1350;
+
+function drawEntryScan(c: Context, progress: number) {
+  c.save();
+  c.translate(160 + progress * 610, 150 + progress * 325);
+  c.rotate(-0.52);
+  c.globalAlpha = Math.sin(progress * Math.PI) * 0.7;
+  const trail = c.createLinearGradient(0, -70, 0, 0);
+  trail.addColorStop(0, "#1af5d400");
+  trail.addColorStop(1, "#1af5d440");
+  c.fillStyle = trail;
+  c.fillRect(-305, -70, 610, 70);
+  line(c, -305, 0, 305, 0, "#58fff0");
+  c.restore();
+}
 function polygon(
   c: Context,
   coords: number[][],
@@ -250,8 +265,10 @@ export function ExposureMap({
     shapes.current = towers.sort((a, b) => a.y - b.y);
     for (const tower of towers)
       device(c, tower, tower.asset.id === (hover ?? selected?.id), rising);
+    const scanning = running && towers.length > 0 && t < scanDuration;
+    if (scanning) drawEntryScan(c, t / scanDuration);
     c.restore();
-    return rising;
+    return rising || scanning;
   };
   const ref = useCanvas(draw, running);
   function hit(e: React.MouseEvent<HTMLCanvasElement>) {

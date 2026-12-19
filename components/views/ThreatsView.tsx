@@ -66,6 +66,7 @@ export function ThreatsView({
       <div className="grid12 threats">
         <Topology
           assets={s.assets}
+          events={s.events}
           running={s.running}
           selected={zone}
           choose={(z) => {

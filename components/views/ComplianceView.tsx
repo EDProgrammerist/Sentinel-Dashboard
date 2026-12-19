@@ -92,7 +92,13 @@ function Audit({
     </Panel>
   );
 }
-function Evidence({ choose }: { choose: (v: string) => void }) {
+function Evidence({
+  activeFilter,
+  choose,
+}: {
+  activeFilter: string;
+  choose: (value: string) => void;
+}) {
   const totals = evidence.map(
     (e) => controls.filter((c) => c.status === e).length,
   );
@@ -112,6 +118,7 @@ function Evidence({ choose }: { choose: (v: string) => void }) {
           <button
             key={e}
             className="tile"
+            aria-pressed={activeFilter === e}
             style={{ borderLeftColor: tones[e] }}
             onClick={() => choose(e)}
           >
@@ -178,9 +185,10 @@ export function ComplianceView({ state: s, limit, resetLimit }: ViewProps) {
         />
         <Audit tick={s.tick} now={s.now} framework={framework} />
         <Evidence
+          activeFilter={filter}
           choose={(v) => {
             reset();
-            setFilter(v);
+            if (filter !== v) setFilter(v);
           }}
         />
         <Checklist

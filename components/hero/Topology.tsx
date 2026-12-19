@@ -1,6 +1,6 @@
 ﻿import { useCallback, useMemo, useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { zones, type Asset, type Zone } from "@/types";
+import { zones, type Asset, type ThreatEvent, type Zone } from "@/types";
 import { severity, random } from "@/lib/data";
 import { dot, hubs, line, tau } from "@/lib/canvas";
 import { useCanvas, type Draw } from "@/hooks/useCanvas";
@@ -145,7 +145,7 @@ function sweepRadar(c: CanvasRenderingContext2D, t: number) {
   c.translate(510, 347);
   c.scale(1, 0.56);
   c.strokeStyle = "#00ddc9";
-  c.rotate((t / 7800) * tau + 3.7);
+  c.rotate((t / 7800) * tau + 1.85);
   const sweep = c.createConicGradient(-1, 0, 0);
   sweep.addColorStop(0, "#00efbd00");
   sweep.addColorStop(1 / tau, "#00efbd44");
@@ -165,6 +165,76 @@ function sweepRadar(c: CanvasRenderingContext2D, t: number) {
   c.restore();
 }
 
+interface Strike {
+  event: ThreatEvent;
+  zone: number;
+  start: number;
+}
+
+function drawStrike(
+  c: CanvasRenderingContext2D,
+  points: number[][],
+  { event, zone, start }: Strike,
+  t: number,
+  width: number,
+) {
+  const age = t - start;
+  if (age < 0 || age >= 1900) return;
+  const [dx, dy] = branches[zone][event.id % branches[zone].length];
+  const x = points[zone][0] + dx;
+  const y = points[zone][1] + dy;
+  if (age < 720) {
+    // Approach from beyond the panel, keeping the destination attached during drag.
+    const angle = random(event.id + 29) * tau;
+    const remaining = (1 - age / 720) ** 1.65;
+    const u = Math.cos(angle) * 1650;
+    const v = Math.sin(angle) * 850;
+    const headX = x + u * remaining;
+    const headY = y + v * remaining;
+    const tailX = headX + u * 0.065;
+    const tailY = headY + v * 0.065;
+    const trail = c.createLinearGradient(tailX, tailY, headX, headY);
+    trail.addColorStop(0, red + "00");
+    trail.addColorStop(1, red);
+    c.save();
+    c.strokeStyle = trail;
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(tailX, tailY);
+    c.lineTo(headX, headY);
+    c.stroke();
+    pulse(c, headX, headY, red, 3);
+    c.restore();
+    return;
+  }
+
+  const progress = (age - 720) / 1180;
+  const color = event.action === "Blocked" ? cyan : red;
+  c.save();
+  c.globalAlpha = 1 - progress;
+  pulse(c, x, y, color, 8 - progress * 6);
+  for (const delay of [0, 0.22]) {
+    if (progress < delay) continue;
+    const radius = 9 + (progress - delay) * 78;
+    c.strokeStyle = color;
+    c.beginPath();
+    c.ellipse(x, y, radius, radius * 0.5, 0, 0, tau);
+    c.stroke();
+  }
+  if (width >= 650) {
+    c.globalAlpha = Math.min(1, (1 - progress) * 2);
+    c.font = "bold 11px monospace";
+    c.textAlign = "center";
+    const offset = 18 + progress * 22;
+    const baseline = dy < 32 ? y + offset + 8 : y - offset;
+    c.fillStyle = "#041015dc";
+    c.fillRect(x - 30, baseline - 11, 60, 15);
+    c.fillStyle = color;
+    c.fillText(event.action.toUpperCase(), x, baseline);
+  }
+  c.restore();
+}
+
 function drawActivity(
   c: CanvasRenderingContext2D,
   points: number[][],
@@ -178,19 +248,6 @@ function drawActivity(
     pulse(c, x + (u - x) * p, y + (v - y) * p, cyan, 1.5);
   });
   points.forEach(([x, y], i) => {
-    if (i === 2 || i === 3) {
-      const [dx, dy] = branches[i][1];
-      const p = (t % 1700) / 1700;
-      line(
-        c,
-        x + dx * p,
-        y + dy * p,
-        x + dx * (p + 0.23),
-        y + dy * (p + 0.23),
-        red,
-      );
-      pulse(c, x + dx * p, y + dy * p, red, 2.5);
-    }
     if (i < 2) {
       for (let n = 0; n < 2; n++) {
         const p = (t / 2300 + n * 0.5) % 1;
@@ -207,11 +264,13 @@ function drawActivity(
 }
 export function Topology({
   assets,
+  events,
   selected,
   choose,
   running,
 }: {
   assets: Asset[];
+  events: ThreatEvent[];
   selected: string;
   choose: (z: Zone) => void;
   running: boolean;
@@ -234,13 +293,30 @@ export function Topology({
     },
     [points],
   );
+  const strikes = useRef<Strike[]>([]);
   const activity = useCallback<Draw>(
-    (ctx, w, h, t) => {
+    (ctx, w, h, t, reducedMotion) => {
       ctx.scale(w / 1020, h / 502);
       drawActivity(ctx, points, t);
+      const latest = events[0];
+      if (reducedMotion || !latest) {
+        strikes.current = [];
+        return true;
+      }
+      if (strikes.current[0]?.event.id !== latest.id) {
+        const incoming: Strike[] = [];
+        for (const event of events) {
+          if (event.at !== latest.at) break;
+          const zone = zones.indexOf(assets[event.target].zone);
+          incoming.push({ event, zone, start: t + incoming.length * 285 });
+        }
+        strikes.current = [...incoming, ...strikes.current].slice(0, 9);
+      }
+      for (const strike of strikes.current)
+        drawStrike(ctx, points, strike, t, w);
       return true;
     },
-    [points],
+    [points, assets, events],
   );
   const background = useCanvas(base, false);
   const ref = useCanvas(activity, running);

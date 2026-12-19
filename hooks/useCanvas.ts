@@ -4,6 +4,7 @@ export type Draw = (
   w: number,
   h: number,
   t: number,
+  reducedMotion: boolean,
 ) => boolean;
 export function useCanvas(draw: Draw, running: boolean) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -42,6 +43,7 @@ export function useCanvas(draw: Draw, running: boolean) {
         w,
         h,
         motion.matches ? 3000 : elapsed.current,
+        motion.matches,
       );
       context.restore();
       if (
